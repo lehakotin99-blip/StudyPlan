@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyPlan — платформа планирования учебной деятельности</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div>
+        <div class="logo">StudyPlan</div>
+        <div class="subtitle">Планирование учебной деятельности</div>
+      </div>
+
+      <nav class="nav">
+        <button class="active" data-section="home">Главная</button>
+        <button data-section="schedule">Расписание</button>
+        <button data-section="tasks">Задания</button>
+        <button data-section="calendar">Календарь</button>
+        <button data-section="profile">Профиль</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <section id="home" class="section active">
+        <div class="header">
+          <div>
+            <h1>Главная</h1>
+            <p>Сводка по учебным задачам, расписанию и ближайшим дедлайнам.</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="homeAddTaskBtn">Добавить задачу</button>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Всего задач</h3>
+            <div class="stat" id="totalTasks">0</div>
+          </div>
+
+          <div class="card">
+            <h3>Выполнено</h3>
+            <div class="stat" id="doneTasks">0</div>
+          </div>
+
+          <div class="card">
+            <h3>Просрочено</h3>
+            <div class="stat" id="overdueTasks">0</div>
+          </div>
+
+          <div class="card">
+            <h3>Ближайший дедлайн</h3>
+            <div class="stat" id="nearestDeadline">—</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Ближайшие задачи</h3>
+          <div class="task-list" id="homeTaskList"></div>
+        </div>
+      </section>
+
+      <section id="schedule" class="section">
+        <div class="header">
+          <div>
+            <h1>Расписание</h1>
+            <p>Занятия по дням недели с указанием времени, дисциплины и аудитории.</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="showScheduleFormBtn">Добавить занятие</button>
+          </div>
+        </div>
+
+        <div id="scheduleForm" class="form">
+          <h3 class="form-title">Новое занятие</h3>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Дисциплина</label>
+              <input id="lessonSubject" type="text" placeholder="Например: Программирование" />
+            </div>
+
+            <div class="field">
+              <label>День недели</label>
+              <select id="lessonDay">
+                <option>Понедельник</option>
+                <option>Вторник</option>
+                <option>Среда</option>
+                <option>Четверг</option>
+                <option>Пятница</option>
+                <option>Суббота</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Время</label>
+              <input id="lessonTime" type="text" placeholder="09:00–10:30" />
+            </div>
+
+            <div class="field">
+              <label>Аудитория</label>
+              <input id="lessonRoom" type="text" placeholder="412" />
+            </div>
+
+            <div class="field">
+              <label>Тип занятия</label>
+              <select id="lessonType">
+                <option>Лекция</option>
+                <option>Практика</option>
+                <option>Лабораторная работа</option>
+                <option>Семинар</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" id="saveLessonBtn">Сохранить занятие</button>
+            <button class="btn btn-secondary" id="cancelLessonBtn">Отмена</button>
+          </div>
+        </div>
+
+        <div class="schedule-list" id="scheduleList"></div>
+      </section>
+
+      <section id="tasks" class="section">
+        <div class="header">
+          <div>
+            <h1>Задания</h1>
+            <p>Список учебных задач с дедлайнами, статусами и приоритетами.</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="showTaskFormBtn">Добавить задачу</button>
+          </div>
+        </div>
+
+        <div id="taskForm" class="form">
+          <h3 class="form-title" id="taskFormTitle">Новое задание</h3>
+
+          <input type="hidden" id="editingTaskId" />
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Название задания</label>
+              <input id="taskTitle" type="text" placeholder="Например: подготовить доклад" />
+            </div>
+
+            <div class="field">
+              <label>Дисциплина</label>
+              <input id="taskSubject" type="text" placeholder="Например: Программирование" />
+            </div>
+
+            <div class="field">
+              <label>Срок выполнения</label>
+              <input id="taskDate" type="date" />
+            </div>
+
+            <div class="field">
+              <label>Приоритет</label>
+              <select id="taskPriority">
+                <option>Низкий</option>
+                <option>Средний</option>
+                <option>Высокий</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Статус</label>
+              <select id="taskStatus">
+                <option>Новое</option>
+                <option>В работе</option>
+                <option>Выполнено</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label>Описание</label>
+              <textarea id="taskDescription" placeholder="Краткое описание задания"></textarea>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" id="saveTaskBtn">Сохранить задачу</button>
+            <button class="btn btn-secondary" id="cancelTaskBtn">Отмена</button>
+          </div>
+        </div>
+
+        <div class="filters">
+          <div class="field">
+            <label>Поиск</label>
+            <input id="searchInput" type="text" placeholder="Название или дисциплина" />
+          </div>
+
+          <div class="field">
+            <label>Статус</label>
+            <select id="statusFilter">
+              <option value="all">Все</option>
+              <option value="Новое">Новое</option>
+              <option value="В работе">В работе</option>
+              <option value="Выполнено">Выполнено</option>
+              <option value="Просрочено">Просрочено</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Приоритет</label>
+            <select id="priorityFilter">
+              <option value="all">Все</option>
+              <option value="Низкий">Низкий</option>
+              <option value="Средний">Средний</option>
+              <option value="Высокий">Высокий</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Сортировка</label>
+            <select id="sortFilter">
+              <option value="dateAsc">Сначала ближайшие</option>
+              <option value="dateDesc">Сначала дальние</option>
+              <option value="priority">По приоритету</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="task-list" id="taskList"></div>
+      </section>
+
+      <section id="calendar" class="section">
+        <div class="header">
+          <div>
+            <h1>Календарь</h1>
+            <p>Дедлайны учебных задач в календарном виде.</p>
+          </div>
+        </div>
+
+        <div class="calendar-top">
+          <button class="btn btn-secondary" id="prevMonthBtn">← Предыдущий месяц</button>
+          <div class="calendar-title" id="calendarTitle"></div>
+          <button class="btn btn-secondary" id="nextMonthBtn">Следующий месяц →</button>
+        </div>
+
+        <div class="calendar" id="calendarWeekdays"></div>
+        <div class="calendar" id="calendarGrid"></div>
+      </section>
+
+      <section id="profile" class="section">
+        <div class="header">
+          <div>
+            <h1>Профиль</h1>
+            <p>Данные обучающегося и статистика выполнения задач.</p>
+          </div>
+        </div>
+
+        <div class="profile">
+          <div class="card">
+            <h3>Пользователь</h3>
+            <p class="muted">Имя: Иван Иванов</p>
+            <p class="muted">Группа: ИКБО-12-25</p>
+            <p class="muted">Формат обучения: очный</p>
+          </div>
+
+          <div class="card">
+            <h3>Прогресс выполнения</h3>
+            <p class="muted" id="progressText">Выполнено 0% задач</p>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Учебная активность</h3>
+            <p class="muted" id="profileStats"></p>
+          </div>
+
+          <div class="card">
+            <h3>Действия</h3>
+            <p class="muted" style="margin-bottom: 12px;">
+              Сброс удалит сохранённые задания и расписание из браузера.
+            </p>
+            <button class="btn btn-danger" id="resetDataBtn">Сбросить данные</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
